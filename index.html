@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Rustige Rups – Kinderyoga</title>
+  <meta name="description" content="Kinderyoga voor kinderen van 4 tot en met 10 jaar. Rustig bewegen, ontspannen en groeien bij De Rustige Rups.">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+
+  <!-- Lettertypes: Quicksand (rustig & rond) + Caveat (handgeschreven accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #FBF7EC;        /* achtergrond */
+      --cream-2: #F3EDDC;      /* afwisselende secties */
+      --wit: #FFFDF7;          /* kaarten */
+      --groen: #8FAE7C;        /* zacht groen (logo) */
+      --groen-donker: #5E7D4F; /* groen voor knoppen/tekst */
+      --oranje: #E8A33C;       /* warm oranje (logo) */
+      --roze: #F2C9D4;         /* klein accent */
+      --lavendel: #CDBBE8;     /* klein accent */
+      --inkt: #4E463A;         /* hoofdtxt */
+      --inkt-zacht: #857A67;   /* secundaire tekst */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--cream);
+      color: var(--inkt);
+      line-height: 1.65;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: var(--groen-donker); text-decoration: none; }
+
+    .hand {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--oranje);
+    }
+
+    h1, h2 { line-height: 1.2; font-weight: 700; }
+    h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin-bottom: .8rem; }
+
+    /* ---------- Bovenbalk ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+      padding: .7rem clamp(1rem, 4vw, 2.5rem);
+      background: rgba(251, 247, 236, .9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(94, 125, 79, .15);
+    }
+
+    .brand img { height: 58px; width: auto; border-radius: 50%; }
+
+    .topbar nav { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 1.4rem); flex-wrap: wrap; }
+    .topbar nav a { font-weight: 600; color: var(--inkt); }
+    .topbar nav a:hover { color: var(--groen-donker); }
+
+    /* ---------- Knoppen ---------- */
+    .knop {
+      display: inline-block;
+      background: var(--groen-donker); color: #fff !important;
+      padding: .8rem 1.7rem; border-radius: 999px;
+      font-weight: 600;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .knop:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(94, 125, 79, .25); }
+    .knop-soft { background: transparent; color: var(--groen-donker) !important; border: 2px solid var(--groen-donker); }
+    .knop-soft:hover { box-shadow: none; background: rgba(94, 125, 79, .08); }
+    .knop-klein { padding: .45rem 1.1rem; font-size: .95rem; }
+
+    /* ---------- Hero ---------- */
+    .hero { text-align: center; padding: clamp(3rem, 8vw, 5.5rem) 1.25rem clamp(3.5rem, 9vw, 6rem); }
+    .hero-logo {
+      width: min(280px, 65vw); margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      box-shadow: 0 14px 34px rgba(94, 125, 79, .18);
+    }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); margin-bottom: .6rem; }
+    .hero .lead { max-width: 42rem; margin: 0 auto 1.8rem; color: var(--inkt-zacht); font-size: 1.05rem; }
+    .hero-acties { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ---------- Secties ---------- */
+    .sectie { padding: clamp(3.5rem, 8vw, 5.5rem) 1.25rem; }
+    .sectie-alt { background: var(--cream-2); }
+    .binnenkant { max-width: 1050px; margin: 0 auto; }
+    .sectie-kop { text-align: center; max-width: 46rem; margin: 0 auto clamp(2rem, 5vw, 3rem); }
+
+    .twee-kolom {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 3.5rem); align-items: center;
+    }
+    .twee-kolom img {
+      width: 100%; border-radius: 26px; background: var(--wit);
+      box-shadow: 0 14px 34px rgba(94, 125, 79, .16);
+    }
+    .twee-kolom .tekst p { margin-bottom: 1rem; }
+
+    /* Stappenlijstje (opbouw lessen) */
+    .stappen { list-style: none; margin-top: 1.2rem; display: grid; gap: .9rem; }
+    .stappen li { position: relative; padding-left: 2.4rem; }
+    .stappen li::before {
+      content: attr(data-stap);
+      position: absolute; left: 0; top: .1rem;
+      width: 1.7rem; height: 1.7rem; border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 700; color: #fff; font-size: .95rem;
+      background: var(--oranje);
+    }
+    .stappen li:nth-child(2)::before { background: var(--groen); }
+    .stappen li:nth-child(3)::before { background: var(--lavendel); }
+
+    /* Info-kaarten (lessenreeks) */
+    .info-kaarten { display: grid; gap: 1rem; margin-top: 1.2rem; }
+    .info-kaart {
+      background: var(--wit); border-radius: 20px; padding: 1.1rem 1.3rem;
+      box-shadow: 0 8px 20px rgba(94, 125, 79, .1);
+      border-top: 4px solid var(--groen);
+    }
+    .info-kaart:nth-child(2) { border-top-color: var(--oranje); }
+    .info-kaart:nth-child(3) { border-top-color: var(--roze); }
+    .info-kaart h3 { font-size: 1.05rem; margin-bottom: .25rem; }
+    .info-kaart p { color: var(--inkt-zacht); font-size: .95rem; margin: 0; }
+
+    /* ---------- Galerij ---------- */
+    .galerij-uitleg { text-align: center; color: var(--inkt-zacht); max-width: 40rem; margin: -1.2rem auto 2.2rem; }
+    .galerij-uitleg code { background: var(--wit); padding: .1rem .45rem; border-radius: 8px; font-size: .9em; }
+
+    .galerij {
+      display: grid; gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    }
+    .galerij-tile { border-radius: 20px; overflow: hidden; background: var(--wit); box-shadow: 0 10px 24px rgba(94, 125, 79, .12); }
+    .galerij-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .galerij-tile figcaption { padding: .6rem 1rem; font-size: .92rem; color: var(--inkt-zacht); text-align: center; }
+
+    .galerij-leeg {
+      aspect-ratio: 4 / 3; border-radius: 20px;
+      border: 2px dashed var(--groen); background: rgba(255, 253, 247, .6);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
+      color: var(--inkt-zacht); font-weight: 600; text-align: center; padding: 1rem;
+    }
+    .galerij-leeg span { font-size: 2rem; }
+
+    /* ---------- Contact & footer ---------- */
+    .contact { text-align: center; }
+    .contact p { max-width: 34rem; margin: 0 auto 1.5rem; color: var(--inkt-zacht); }
+    .mail { font-size: 1.25rem; font-weight: 700; color: var(--groen-donker); }
+    .mail:hover { text-decoration: underline; }
+
+    footer {
+      background: var(--cream-2); text-align: center;
+      padding: 2.5rem 1.25rem; color: var(--inkt-zacht); font-size: .95rem;
+    }
+    footer img { width: 70px; border-radius: 50%; margin: 0 auto 1rem; }
+
+    /* ---------- Mobiel ---------- */
+    @media (max-width: 800px) {
+      .twee-kolom { grid-template-columns: 1fr; }
+      .twee-kolom.omgekeerd > img { order: -1; }
+      .topbar nav a:not(.knop-klein) { font-size: .92rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= BOVENBALK ================= -->
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Naar boven">
+      <img src="images/logo.jpg" alt="Logo De Rustige Rups Kinderyoga">
+    </a>
+    <nav aria-label="Hoofdnavigatie">
+      <a href="#lessen">De lessen</a>
+      <a href="#over-mij">Over mij</a>
+      <a href="#lessenreeks">Lessenreeks 2027</a>
+      <a href="#galerij">Galerij</a>
+      <a href="#contact" class="knop knop-klein">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section id="home" class="hero">
+      <img class="hero-logo" src="images/logo.jpg" alt="De Rustige Rups Kinderyoga">
+      <p class="hand">rustig bewegen &middot; ontspannen &middot; groeien</p>
+      <h1>Welkom bij De Rustige Rups</h1>
+      <p class="lead">
+        Kinderyoga voor kinderen van 4 tot en met 10 jaar. In een luchtige, rustige sfeer
+        ontdekken kinderen hun eigen kracht: bewegen, spelen en tot rust komen.
+      </p>
+      <div class="hero-acties">
+        <a href="#lessenreeks" class="knop">Bekijk de lessenreeks</a>
+        <a href="#over-mij" class="knop knop-soft">Lees meer over mij</a>
+      </div>
+    </section>
+
+    <!-- ================= DE LESSEN ================= -->
+    <section id="lessen" class="sectie">
+      <div class="binnenkant">
+        <div class="sectie-kop">
+          <p class="hand">zo gaan we te werk</p>
+          <h2>De opbouw van de lessen</h2>
+        </div>
+        <div class="twee-kolom">
+          <img src="images/instructies.jpg" alt="De opbouw van de kinderyogales: actieve start, seizoensgebonden verhaal met de Rustige Rups en een rustig einde">
+          <div class="tekst">
+            <p>Elke les is als een kleine reis: we beginnen vol energie, duiken in een verhaal en sluiten rustig af.</p>
+            <ul class="stappen">
+              <li data-stap="1"><strong>Actieve start</strong> &mdash; losschudden op muziek, yogaspelletjes en experimenteren met instrumenten.</li>
+              <li data-stap="2"><strong>Seizoensgebonden verhaal</strong> &mdash; samen met de Rustige Rups duiken we in een verhaal en voeren verschillende yoga-houdingen uit.</li>
+              <li data-stap="3"><strong>Rustig einde</strong> &mdash; een ontspannende massage, ademhalingsspelletjes en een creatieve afsluiter.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OVER MIJ ================= -->
+    <section id="over-mij" class="sectie sectie-alt">
+      <div class="binnenkant">
+        <div class="twee-kolom omgekeerd">
+          <img src="images/portret.jpg" alt="Portret van de lesgeefster">
+          <div class="tekst">
+            <p class="hand">de lesgeefster</p>
+            <!-- AANPASSEN: vul hier de naam in -->
+            <h2>Hoi, ik ben Silke!</h2>
+            <!-- AANPASSEN: pas deze korte tekst aan naar wens -->
+            <p>
+              Mooi dat je hier bent! Bij mij staat het kind bij het begin: in een warme,
+              ongedwongen sfeer waarin kinderen zich veilig voelen. Geen prestatiedruk,
+              wel ruimte om te ontdekken wat het lichaam kan &mdash; en wat de rust doet.
+            </p>
+            <p>
+              Met verhalen, muziek en een flinke portie humor nemen we samen de wereld
+              van yoga in. Want rustig groeien mag ook leuk zijn. 🐛
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LESSENREEKS 2027 ================= -->
+    <section id="lessenreeks" class="sectie">
+      <div class="binnenkant">
+        <div class="sectie-kop">
+          <p class="hand">aanmelden</p>
+          <h2>Nieuwe lessenreeks 2027</h2>
+        </div>
+        <div class="twee-kolom">
+          <img src="images/lessenreeks_2027.jpg" alt="Poster: nieuwe lessenreeks kinderyoga van 10 januari tot de krokusvakantie">
+          <div class="tekst">
+            <p>Van 10 januari tot de krokusvakantie starten we met een nieuwe lessenreeks!</p>
+            <div class="info-kaarten">
+              <div class="info-kaart">
+                <h3>📅 5 lessen</h3>
+                <p>10, 17, 24 en 31 januari &amp; 7 februari</p>
+              </div>
+              <div class="info-kaart">
+                <h3>⏰ Tijden</h3>
+                <p>Elke week 1 uur les van 9:30&ndash;10:30, of 2 uur aaneensluitend van 9:30&ndash;11:30</p>
+              </div>
+              <div class="info-kaart">
+                <h3>🧒 Leeftijd</h3>
+                <p>Voor kinderen van 4 tot en met 10 jaar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIJ ================= -->
+    <section id="galerij" class="sectie sectie-alt">
+      <div class="binnenkant">
+        <div class="sectie-kop">
+          <p class="hand">momenten</p>
+          <h2>Onze galerij</h2>
+        </div>
+        <!-- De tegels worden hier door het script ingevuld -->
+        <div class="galerij" id="galerij-rooster"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="sectie contact">
+      <div class="binnenkant">
+        <p class="hand">vragen?</p>
+        <h2>Contact</h2>
+        <p>Heb je vragen over de lessen, aanmelden of iets anders? Stuur gerust een mailtje &mdash; ik reageer zo snel mogelijk.</p>
+        <!-- AANPASSEN: vul hier het e-mailadres in -->
+        <a class="mail" href="mailto:jouw@e-mailadres.nl">jouw@e-mailadres.nl</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <img src="images/logo.jpg" alt="">
+    <p>De Rustige Rups &mdash; Kinderyoga</p>
+    <p>&copy; 2026 &middot; met rust en liefde gemaakt 🍃</p>
+  </footer>
+
+  <script>
+    /* ============================================================
+       GALERIJ — nieuwe foto's toevoegen?
+       1. Zet de foto in de map "images" (bijv. images/lesdag_1.jpg)
+       2. Voeg hieronder een regel toe, bijv.:
+          { bestand: "images/lesdag_1.jpg", bijschrift: "Eerste lesdag" },
+       Lege plekken worden automatisch met een placeholder gevuld.
+       ============================================================ */
+    const galerijFotos = [
+      { bestand: "images/lessenreeks_2027.jpg", bijschrift: "Lessenreeks 2027" },
+      { bestand: "images/instructies.jpg", bijschrift: "Opbouw les" },
+    ];
+
+    const rooster = document.getElementById("galerij-rooster");
+    const AANTAL_PLEKKEN = 6;
+
+    galerijFotos.forEach(f => {
+      const tile = document.createElement("figure");
+      tile.className = "galerij-tile";
+      const img = document.createElement("img");
+      img.src = f.bestand;
+      img.alt = f.bijschrift || "Foto uit de galerij";
+      tile.appendChild(img);
+      if (f.bijschrift) {
+        const fig = document.createElement("figcaption");
+        fig.textContent = f.bijschrift;
+        tile.appendChild(fig);
+      }
+      rooster.appendChild(tile);
+    });
+
+    for (let i = galerijFotos.length; i < AANTAL_PLEKKEN; i++) {
+      const leeg = document.createElement("div");
+      leeg.className = "galerij-leeg";
+      leeg.innerHTML = "<span>🍃</span>Hier komt een foto";
+      rooster.appendChild(leeg);
+    }
+  </script>
+
+</body>
+</html>
